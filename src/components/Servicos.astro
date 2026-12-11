@@ -1,0 +1,33 @@
+---
+import { linkWhatsApp, externo } from '../config';
+
+const servicos = [
+  { titulo: 'Landing page', texto: 'Uma página rápida para o seu negócio aparecer no Google e receber clientes pelo WhatsApp.' },
+  { titulo: 'Sistema sob medida', texto: 'Agendamento, cadastro de clientes e controle de gastos, do jeito que a sua empresa trabalha.' },
+  { titulo: 'Manutenção mensal', texto: 'Seu site sempre no ar e atualizado, com ajustes quando você precisar.' },
+];
+const ramos = ['Oficina mecânica', 'Loja de roupa', 'Loja de esportes', 'Salão de beleza', 'Clínica', 'Delivery', 'Prestador de serviço'];
+const ideia = linkWhatsApp('Olá, Samuel! Tenho uma ideia de site/sistema para o meu negócio e queria conversar.');
+---
+<section id="servicos" aria-labelledby="servicos-titulo" class="secao flex flex-col">
+  <h2 id="servicos-titulo" class="h2 mb-8">Serviços</h2>
+  {servicos.map((s, i) => (
+    <div class:list={['flex flex-wrap gap-x-10 gap-y-2 border-t border-line-2 py-7', i === servicos.length - 1 && 'border-b']}>
+      <h3 class="m-0 flex-[1_1_280px] text-[28px] font-semibold tracking-[-0.02em]">{s.titulo}</h3>
+      <p class="m-0 flex-[2_1_420px] text-[17px] leading-relaxed text-soft">{s.texto}</p>
+    </div>
+  ))}
+
+  <div class="lift mt-12 flex flex-wrap items-center justify-between gap-8 rounded-[32px] border border-line bg-[radial-gradient(circle_at_100%_0%,rgb(72_172_240/0.18),transparent_55%),#242226] p-[clamp(28px,4vw,48px)]">
+    <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
+      <h3 class="m-0 text-[32px] leading-[1.1] font-extrabold tracking-[-0.03em]">Seu ramo não está aqui? Atendo também.</h3>
+      <p class="m-0 max-w-[36em] text-[17px] leading-relaxed text-soft">
+        Já trabalhei com barbearia, escola, lanchonete e desentupidora, e faço site ou sistema para qualquer negócio. Se você tem uma ideia, me chama que a gente vê juntos como tirar do papel.
+      </p>
+      <ul aria-label="Outros ramos atendidos" class="m-0 flex list-none flex-wrap gap-2 p-0">
+        {ramos.map((r) => <li class="rounded-full border border-line-2 px-3.5 py-2 text-[15px] text-[#D7D9DE]">{r}</li>)}
+      </ul>
+    </div>
+    <a class="btn btn-primary px-[26px] py-[18px]" href={ideia} {...externo(ideia)}>Contar minha ideia</a>
+  </div>
+</section>

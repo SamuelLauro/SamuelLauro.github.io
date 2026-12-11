@@ -1,0 +1,17 @@
+---
+const ramos = ['Barbearias', 'Escolas', 'Lanchonetes', 'Oficinas', 'Lojas de roupa', 'Salões', 'Clínicas', 'Delivery'];
+---
+<div aria-hidden="true" class="mb-24 overflow-hidden border-y border-[#2C2A30] py-6 md:mb-32">
+  <div class="mq text-[28px] font-bold tracking-[-0.02em] whitespace-nowrap text-[#85838A] md:text-[34px]">
+    {[false, true].map((copia) => (
+      <div class:list={['flex shrink-0', copia && 'mq-copia']}>
+        {ramos.map((r) => (
+          <Fragment>
+            <span class="mr-10">{r}</span>
+            <span class="mr-10 text-accent">✳</span>
+          </Fragment>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

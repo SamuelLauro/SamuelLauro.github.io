@@ -1,0 +1,83 @@
+---
+import Shot from './Shot.astro';
+import { DEMOS, linkWhatsApp, externo } from '../config';
+
+const destaque = {
+  status: 'No ar',
+  titulo: 'Marque o Corte',
+  texto: 'Agendamento online para barbearias. O cliente escolhe o horário pelo celular e o barbeiro vê a agenda do dia organizada.',
+  stack: 'Feito com FastAPI, SQLAlchemy assíncrono, PostgreSQL, Alembic, Docker e testes com pytest. Hospedado na Oracle Cloud.',
+  botao: 'Abrir marqueocorte.com.br',
+  link: DEMOS.marqueOCorte,
+  computador: { src: 'marque-agenda.png', alt: 'Painel do barbeiro com a agenda do dia em colunas por barbeiro' },
+  celular: { src: 'marque-celular.png', alt: 'Cliente escolhendo o serviço da barbearia pelo celular' },
+};
+
+// destaque: true deixa o status em azul
+const projetos = [
+  {
+    status: 'Pronto para apresentar',
+    destaque: true,
+    titulo: 'Sistema de portaria escolar',
+    texto: 'Entrada dos alunos por QR Code na carteirinha, painel de frequência ao vivo, gestão disciplinar e relatórios em Excel. Funciona no computador e no celular da portaria.',
+    botao: 'Pedir demonstração',
+    link: linkWhatsApp('Olá, Samuel! Quero ver uma demonstração do sistema de portaria escolar.'),
+    computador: { src: 'portaria-painel.png', alt: 'Painel administrativo com presença, atrasos, ocorrências e acessos da portaria em tempo real', posicao: 'object-left-top' },
+    celular: { src: 'portaria-celular.png', alt: 'Tela da portaria no celular registrando a entrada de um aluno com atraso' },
+  },
+  {
+    status: 'Em finalização',
+    titulo: 'Sistema de lanchonete',
+    texto: 'Cardápio online com adicionais, carrinho e pedido salvo no sistema e enviado pelo WhatsApp, com entrega, Pix e taxa calculada.',
+    botao: 'Testar cardápio',
+    link: DEMOS.lanchonete,
+    computador: { src: 'lanchonete-lanche.png', alt: 'Cardápio no computador com a escolha do ponto da carne e dos adicionais de um lanche', posicao: 'object-top' },
+    celular: { src: 'lanchonete-checkout.png', alt: 'Finalização do pedido no celular com entrega, Pix, taxa e total' },
+  },
+  {
+    status: 'Em produção',
+    titulo: 'Site de desentupidora',
+    texto: 'Página feita para o cliente achar no Google e chamar no WhatsApp na hora do aperto.',
+    botao: 'Visitar site',
+    link: DEMOS.desentupidora,
+    computador: { src: 'desentupidora-desktop.png', alt: 'Página da desentupidora no computador com o título “Entupiu? Resolvido hoje.”, a escolha do problema e o botão Chamar no WhatsApp', posicao: 'object-top' },
+    celular: { src: 'desentupidora-celular.png', alt: 'A mesma página no celular, com os botões de pia, vaso, ralo e esgoto e o botão Chamar no WhatsApp' },
+  },
+];
+---
+<section id="projetos" aria-labelledby="projetos-titulo" class="secao flex flex-col gap-10">
+  <h2 id="projetos-titulo" class="h2">O que eu já fiz</h2>
+
+  <article class="lift flex flex-wrap items-center gap-8 rounded-[32px] border border-line bg-[linear-gradient(140deg,#26242A,#1F1D22)] p-4">
+    <div class="relative min-w-0 flex-[3_1_460px] overflow-hidden rounded-[20px] bg-[radial-gradient(circle_at_80%_0%,rgb(72_172_240/0.22),transparent_55%),#26242A] px-[clamp(20px,3vw,36px)] pt-[clamp(20px,3vw,36px)]">
+      <Shot src={destaque.computador.src} alt={destaque.computador.alt} widths={[480, 800, 1200]} sizes="(max-width: 768px) 80vw, 560px" class="block aspect-[16/10] w-[84%] rounded-t-xl border border-b-0 border-line-2 object-cover object-left-top" />
+      <Shot src={destaque.celular.src} alt={destaque.celular.alt} widths={[180, 360]} sizes="(max-width: 768px) 28vw, 200px" class="absolute top-[18%] right-[clamp(12px,2vw,28px)] aspect-[9/18] w-[30%] rounded-[20px] border-[5px] border-[#121113] object-cover object-top shadow-[0_30px_60px_-20px_rgb(0_0_0/0.7)]" />
+    </div>
+    <div class="flex min-w-0 flex-[2_1_300px] flex-col gap-3.5 px-4 pt-2 pb-4">
+      <p class="m-0 inline-flex items-center gap-2 text-[15px] font-semibold text-accent">
+        <span class="dot size-2 rounded-full bg-accent" aria-hidden="true"></span>{destaque.status}
+      </p>
+      <h3 class="m-0 text-4xl leading-[1.05] font-extrabold tracking-[-0.03em]">{destaque.titulo}</h3>
+      <p class="m-0 text-[17px] leading-relaxed text-soft">{destaque.texto}</p>
+      <p class="m-0 text-[15px] leading-relaxed text-mute">{destaque.stack}</p>
+      <a class="btn btn-ghost self-start px-5 py-[13px] text-[15px]" href={destaque.link} {...externo(destaque.link)}>{destaque.botao}</a>
+    </div>
+  </article>
+
+  <div class="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
+    {projetos.map((p) => (
+      <article class="lift flex min-w-0 flex-col gap-4 rounded-[28px] border border-[#2C2A30] p-3">
+        <div class="flex items-end gap-2.5">
+          <Shot src={p.computador.src} alt={p.computador.alt} widths={[400, 700]} sizes="(max-width: 768px) 70vw, 280px" class:list={['aspect-[16/11] min-w-0 flex-[3_1_0] rounded-[14px] border border-line object-cover', p.computador.posicao]} />
+          <Shot src={p.celular.src} alt={p.celular.alt} widths={[150, 300]} sizes="(max-width: 768px) 25vw, 100px" class="aspect-[9/18] min-w-0 flex-[1_1_0] rounded-xl border border-line object-cover object-top" />
+        </div>
+        <div class="flex flex-1 flex-col gap-2 px-2 pb-3">
+          <p class:list={['m-0 text-[15px] font-semibold', p.destaque ? 'text-accent' : 'text-mute']}>{p.status}</p>
+          <h3 class="m-0 text-[26px] font-extrabold tracking-[-0.02em]">{p.titulo}</h3>
+          <p class="m-0 text-base leading-relaxed text-soft">{p.texto}</p>
+          <a class="btn btn-ghost mt-auto self-start px-[18px] py-3 text-[15px]" href={p.link} {...externo(p.link)}>{p.botao}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

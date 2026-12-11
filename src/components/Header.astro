@@ -1,0 +1,22 @@
+---
+import { linkWhatsApp, externo } from '../config';
+
+const links = [
+  { href: '#projetos', texto: 'Projetos' },
+  { href: '#servicos', texto: 'Serviços' },
+];
+const wa = linkWhatsApp();
+---
+<header class="sticky top-3 z-20 px-5 pt-3">
+  <div class="mx-auto flex max-w-[1160px] items-center justify-between gap-2 rounded-full border border-ink/10 bg-card-2/60 py-2 pr-2 pl-5 backdrop-blur-lg">
+    <a href="#topo" class="text-lg font-extrabold tracking-[-0.02em] sm:text-xl">Samuel Lauro Dev</a>
+    <nav aria-label="Principal" class="flex items-center gap-0.5">
+      {links.map((l) => (
+        <a href={l.href} class="hidden px-3.5 py-3 text-[15px] text-[#C3C6CD] hover:text-accent sm:inline-block">{l.texto}</a>
+      ))}
+      <a class="btn btn-primary px-5 py-3 text-[15px]" href={wa} {...externo(wa)}>
+        <span class="hidden sm:inline">Falar no</span> WhatsApp
+      </a>
+    </nav>
+  </div>
+</header>

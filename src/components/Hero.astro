@@ -1,0 +1,80 @@
+---
+import Shot from './Shot.astro';
+import { LINKS, linkWhatsApp, externo } from '../config';
+
+const selo = 'Desenvolvedor backend Python, aberto a vagas e projetos';
+const titulo = 'Sites e sistemas pro seu negócio receber cliente todo dia.';
+const texto =
+  'Sou o Samuel, desenvolvedor em Brasília (DF). Faço landing pages e sistemas sob medida para barbearias, escolas e outros negócios do bairro.';
+
+// 'cliente' aparece à direita (cinza); 'eu' aparece à esquerda (azul)
+const conversa = [
+  { de: 'cliente', texto: 'Oi! Tenho uma barbearia e queria que o cliente marcasse horário sozinho.' },
+  { de: 'eu', texto: 'Dá sim! Eu criei o Marque o Corte justamente pra isso. Tem os prints dele aqui embaixo.' },
+  { de: 'cliente', texto: 'E faz site pra lanchonete também?' },
+  { de: 'eu', texto: 'Faço. Cardápio online e controle de gastos. Bora conversar?' },
+];
+const wa = linkWhatsApp();
+const link = 'py-2.5 text-[#C3C6CD] underline underline-offset-4 decoration-line-2 hover:text-accent';
+---
+<section id="topo" class="relative -mt-[76px] px-5 pt-36 pb-24 md:pt-[180px] md:pb-[140px]">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="pontos absolute inset-0"></div>
+    <div class="blob top-[8%] left-[52%] size-[520px] bg-accent/40"></div>
+    <div class="blob top-[52%] -left-[6%] size-[380px] bg-accent/20 [animation-delay:-8s]"></div>
+  </div>
+
+  <div class="relative mx-auto flex max-w-[1160px] flex-wrap items-center gap-14">
+    <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-7">
+      <p class="rv inline-flex items-center gap-2.5 self-start rounded-full border border-accent/35 bg-accent/10 py-2 pr-4 pl-3 text-sm text-[#CFE9FC]">
+        <span class="dot size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>{selo}
+      </p>
+      <h1 class="rv d1 m-0 text-[clamp(42px,6.4vw,88px)] leading-[0.98] font-extrabold tracking-[-0.045em]">
+        <span class="grad">{titulo}</span>
+      </h1>
+      <p class="rv d2 m-0 max-w-[34em] text-lg leading-relaxed text-soft md:text-[19px]">{texto}</p>
+      <div class="rv d3 flex flex-wrap gap-3">
+        <a class="btn btn-primary px-7 py-[18px]" href={wa} {...externo(wa)}>Falar no WhatsApp</a>
+        <a class="btn btn-ghost px-7 py-[18px]" href="#projetos">Ver projetos</a>
+      </div>
+      <nav aria-label="Links profissionais" class="rv d3 flex flex-wrap gap-x-6 gap-y-1 text-[15px]">
+        {LINKS.curriculo && <a class={link} href={LINKS.curriculo} download>Baixar currículo (PDF)</a>}
+        <a class={link} href={LINKS.github} {...externo(LINKS.github)}>GitHub</a>
+        <a class={link} href={LINKS.linkedin} {...externo(LINKS.linkedin)}>LinkedIn</a>
+      </nav>
+    </div>
+
+    <div class="rv d2 w-full max-w-[460px] min-w-0 flex-[1_1_380px]">
+      <div class="fl overflow-hidden rounded-[32px] border border-line bg-[#232126] shadow-[0_40px_120px_-30px_rgb(72_172_240/0.55)]">
+        <div class="flex items-center gap-3.5 border-b border-line px-[22px] py-[18px]">
+          <Shot src="foto.jpg" alt="" width={96} loading="eager" class="size-12 shrink-0 rounded-full object-cover object-[50%_30%]" />
+          <div class="flex flex-col gap-0.5">
+            <span class="text-[17px] font-semibold">Samuel Lauro Dev</span>
+            <span class="inline-flex items-center gap-1.5 text-[13px] text-accent">
+              <span class="dot size-[7px] rounded-full bg-accent" aria-hidden="true"></span>online
+            </span>
+          </div>
+        </div>
+        <ul aria-label="Exemplo de conversa no WhatsApp" class="m-0 flex list-none flex-col gap-3 p-[22px] text-base leading-snug">
+          {conversa.map((m) =>
+            m.de === 'eu' ? (
+              <li class="max-w-[80%] self-start rounded-[18px_18px_18px_4px] bg-accent px-4 py-3 text-bg">
+                <span class="sr-only">Samuel: </span>{m.texto}
+              </li>
+            ) : (
+              <li class="max-w-[80%] self-end rounded-[18px_18px_4px_18px] bg-[#3A3740] px-4 py-3">
+                <span class="sr-only">Cliente: </span>{m.texto}
+              </li>
+            ),
+          )}
+        </ul>
+        <div class="px-4 pb-4">
+          <a class="btn min-h-[52px] w-full bg-ink text-bg" href={wa} {...externo(wa)}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"></path></svg>
+            Mandar mensagem
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

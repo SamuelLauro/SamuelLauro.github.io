@@ -1,0 +1,13 @@
+---
+import { LINKS, externo } from '../config';
+---
+<footer class="px-5 pb-10">
+  <div class="mx-auto flex max-w-[1160px] flex-wrap justify-between gap-4 text-sm text-mute">
+  <span>© 2026 Samuel Lauro, Brasília (DF)</span>
+  <span>
+    <a class="underline underline-offset-4 hover:text-accent" href={LINKS.github} {...externo(LINKS.github)}>GitHub</a>
+    {' / '}
+    <a class="underline underline-offset-4 hover:text-accent" href={LINKS.linkedin} {...externo(LINKS.linkedin)}>LinkedIn</a>
+  </span>
+  </div>
+</footer>

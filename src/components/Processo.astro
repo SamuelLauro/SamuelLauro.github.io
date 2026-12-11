@@ -1,0 +1,20 @@
+---
+const titulo = 'Do primeiro oi ao site no ar';
+const passos = [
+  { titulo: 'A gente conversa', texto: 'Você me conta como o seu negócio funciona e o que está faltando.' },
+  { titulo: 'Eu construo', texto: 'Te mostro o andamento e você pede os ajustes que quiser.' },
+  { titulo: 'Seu site vai pro ar', texto: 'Publico, ligo o botão do WhatsApp e acompanho as primeiras semanas.' },
+];
+---
+<section aria-labelledby="processo-titulo" class="secao flex flex-col gap-10">
+  <h2 id="processo-titulo" class="h2">{titulo}</h2>
+  <ol class="m-0 grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
+    {passos.map((p, i) => (
+      <li class="lift flex flex-col gap-3 rounded-3xl border border-[#2C2A30] bg-card p-7">
+        <span aria-hidden="true" class="text-[56px] leading-none font-extrabold text-accent">{i + 1}</span>
+        <h3 class="m-0 text-xl font-semibold">{p.titulo}</h3>
+        <p class="m-0 text-base leading-relaxed text-soft">{p.texto}</p>
+      </li>
+    ))}
+  </ol>
+</section>

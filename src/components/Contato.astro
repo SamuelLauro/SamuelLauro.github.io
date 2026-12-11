@@ -1,0 +1,16 @@
+---
+import { linkWhatsApp, externo } from '../config';
+
+const titulo = 'Bora colocar o seu negócio na internet?';
+const texto = 'Me manda uma mensagem contando o que você precisa. Eu respondo no mesmo dia.';
+const wa = linkWhatsApp();
+---
+<section id="contato" aria-labelledby="contato-titulo" class="mx-auto max-w-[1160px] pb-16">
+  <div class="cta flex flex-wrap items-end justify-between gap-8 overflow-hidden rounded-[36px] p-[clamp(32px,6vw,80px)] text-bg">
+    <div class="flex flex-[1_1_480px] flex-col gap-4 min-w-0">
+      <h2 id="contato-titulo" class="m-0 text-[clamp(36px,5.4vw,72px)] leading-[0.95] font-extrabold tracking-[-0.04em]">{titulo}</h2>
+      <p class="m-0 max-w-[30em] text-lg leading-relaxed">{texto}</p>
+    </div>
+    <a class="btn bg-bg px-8 py-5 text-[17px] text-ink" href={wa} {...externo(wa)}>Falar no WhatsApp</a>
+  </div>
+</section>

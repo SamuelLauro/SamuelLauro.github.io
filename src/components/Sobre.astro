@@ -1,0 +1,37 @@
+---
+import Shot from './Shot.astro';
+import { LINKS } from '../config';
+
+const titulo = 'Prazer, Samuel';
+const paragrafos = [
+  'Sou formado em Ciência da Computação e trabalhei 2,5 anos no suporte técnico de provedores de internet, resolvendo problema de cliente todo dia. Hoje uso essa experiência para criar sites e sistemas que facilitam a vida de quem tem um negócio.',
+  'Moro em Brasília (DF) e estou aberto a vagas de desenvolvedor backend, remoto ou presencial, e a projetos para negócios de todo o DF.',
+];
+const linhaDoTempo = [
+  { quando: '2026', titulo: 'Desenvolvedor freelancer.', texto: 'Sites e sistemas para negócios locais, incluindo o Marque o Corte.' },
+  { quando: '2,5 anos', titulo: 'Suporte técnico N1 e N2.', texto: 'Provedores de internet por fibra óptica.' },
+  { quando: '2026', titulo: 'Ciência da Computação.', texto: 'Estácio.' },
+];
+---
+<section id="sobre" aria-labelledby="sobre-titulo" class="secao flex flex-wrap items-center gap-14">
+  <div class="relative min-w-[260px] flex-[0_1_404px] pr-6 pb-6">
+    <div aria-hidden="true" class="absolute top-6 right-0 bottom-0 left-6 rounded-[32px] border-[1.5px] border-accent/50"></div>
+    <Shot src="foto.jpg" alt="Samuel Lauro, desenvolvedor" widths={[380, 760]} sizes="(max-width: 440px) 85vw, 380px" class="relative block aspect-[4/5] w-full rounded-[32px] object-cover object-[50%_25%]" />
+  </div>
+
+  <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+    <h2 id="sobre-titulo" class="h2">{titulo}</h2>
+    {paragrafos.map((p) => <p class="m-0 max-w-[34em] text-lg leading-relaxed text-soft">{p}</p>)}
+    <ol class="m-0 mt-2 flex list-none flex-col p-0">
+      {linhaDoTempo.map((item) => (
+        <li class="flex flex-wrap gap-x-6 gap-y-1 border-t border-line py-4 last:border-b">
+          <span class="flex-[0_0_150px] text-[15px] text-accent">{item.quando}</span>
+          <span class="flex-[1_1_260px] text-base">
+            <strong>{item.titulo}</strong> <span class="text-soft">{item.texto}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+    {LINKS.curriculo && <a class="btn btn-primary self-start px-6 py-4" href={LINKS.curriculo} download>Baixar meu currículo</a>}
+  </div>
+</section>
